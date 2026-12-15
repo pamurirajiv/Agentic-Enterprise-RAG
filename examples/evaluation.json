@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"question": "What is our work-from-home policy?", "expected_source": "HR-WFH"},
+    {"question": "What changed between the 2025 and 2026 remote-work policies?", "expected_source": "HR-WFH"},
+    {"question": "What is the procedure for INC-502?", "expected_source": "IT-INC-502"},
+    {"question": "Which departments are affected by the remote-work policy?", "expected_source": "HR-WFH"}
+  ]
+}

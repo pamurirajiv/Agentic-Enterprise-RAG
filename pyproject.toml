@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprisemind-ai"
+version = "0.1.0"
+description = "Enterprise knowledge and operations assistant"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "python-multipart>=0.0.20,<1",
+  "pydantic-settings>=2.7,<3",
+  "PyJWT>=2.10,<3",
+  "langchain>=1.0,<2",
+  "langgraph>=1.0,<2",
+  "langchain-google-genai>=3.0,<5",
+  "langchain-text-splitters>=1.0,<2",
+  "chromadb>=1.0,<2",
+  "pymupdf>=1.25,<2",
+  "python-docx>=1.2,<2",
+  "Pillow>=11,<13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1", "ruff>=0.11,<1"]
+
+[project.scripts]
+enterprisemind = "enterprisemind.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+enterprisemind = ["static/*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["B008"] # FastAPI dependency declarations use Depends/Form/File defaults.
+
